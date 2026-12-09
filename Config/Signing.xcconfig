@@ -5,4 +5,10 @@ FLEET_COMMS_BUNDLE_ID = com.turntlabs.fleetcomms
 DEVELOPMENT_TEAM = NELGRQX33K
 CODE_SIGN_STYLE = Automatic
 CODE_SIGN_IDENTITY = -
+
+// Hardened runtime brings library validation, which refuses every embedded framework of an ad-hoc
+// ("-") build, so dyld aborts at launch on Sparkle. It stays on for any real identity (Apple
+// Development, Developer ID). `-` becomes `_` under :identifier, so only ad-hoc picks the NO below.
+FLEET_COMMS_HARDENED_RUNTIME__ = NO
+FLEET_COMMS_HARDENED_RUNTIME = $(FLEET_COMMS_HARDENED_RUNTIME_$(CODE_SIGN_IDENTITY:identifier):default=YES)
 #include? "Local.xcconfig"

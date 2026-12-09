@@ -16,6 +16,11 @@ xcodebuild -project NotchVoice.xcodeproj -scheme NotchVoice -destination 'platfo
   -derivedDataPath build build
 ```
 
+Without `Config/Local.xcconfig`, Debug and Release builds are signed ad hoc ("Sign to Run Locally") and launch
+as built. Hardened runtime is off for ad-hoc signing only: its library validation would refuse the embedded
+Sparkle framework at launch. Any real `CODE_SIGN_IDENTITY` (Apple Development in `Local.xcconfig`, or
+Developer ID in `scripts/release.sh`) turns hardened runtime back on; see `Config/Signing.xcconfig`.
+
 `project.yml` is the source of truth for the Xcode project; run `xcodegen generate` after changing it and
 commit the regenerated `NotchVoice.xcodeproj`. The repository is `fleet-comms`; the Xcode project, target
 and Swift module remain `NotchVoice`, and the product is `Fleet Comms.app`.
