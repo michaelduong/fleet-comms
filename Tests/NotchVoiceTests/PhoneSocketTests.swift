@@ -114,10 +114,15 @@ struct PhoneServerRestartTests {
             defaults: #require(UserDefaults(suiteName: "restart-\(UUID().uuidString)")),
             keys: MemoryKeyStore()
         )
-        let port = UInt16.random(in: 49152 ... 60000)
-        let server = PhoneServer(pairings: pairings, port: port)
+        // Let the OS pick an unused port, then exercise replacement on that same port.
+        let server = PhoneServer(pairings: pairings, port: 0)
         server.start()
         defer { server.stop() }
+        server.rebuildListener()
+        for _ in 0 ..< 100 where !server.isListening {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        try #require(server.isListening)
         for _ in 0 ..< 30 {
             server.rebuildListener()
             try await Task.sleep(for: .milliseconds(5))

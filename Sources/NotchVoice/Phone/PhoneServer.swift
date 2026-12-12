@@ -46,7 +46,8 @@ final class PhoneServer {
         authenticated && socket != nil
     }
 
-    private let port: UInt16
+    private var port: UInt16
+    private var rebuilding = false
     /// True while the listener is bound and accepting; the restart race is checked through this.
     private(set) var isListening = false
     private var restartTask: Task<Void, Never>?
@@ -69,26 +70,40 @@ final class PhoneServer {
         listener.stateUpdateHandler = { [weak self, weak listener] state in
             Task { @MainActor in
                 guard let self, let listener, listener === self.listener else { return }
-                switch state {
-                case .ready:
-                    self.isListening = true
-                case let .failed(error):
-                    // Without this a lost bind (address in use) left the Mac deaf with no trace.
-                    Log.speech.error("Phone link listener failed: \(error.localizedDescription)")
-                    self.isListening = false
-                    self.listener = nil
-                    self.scheduleRestart()
-                default:
-                    break
-                }
+                self.listenerChanged(state, listener: listener)
             }
         }
-        listener.start(queue: .main)
         self.listener = listener
+        listener.start(queue: .main)
+    }
+
+    private func listenerChanged(_ state: NWListener.State, listener: NWListener) {
+        if rebuilding {
+            guard case .cancelled = state else { return }
+            rebuilding = false
+            self.listener = nil
+            start()
+            return
+        }
+        switch state {
+        case .ready:
+            // When the system chose the initial port, reuse it on every subsequent bind.
+            if let bound = listener.port {
+                port = bound.rawValue
+            }
+            isListening = true
+        case let .failed(error):
+            Log.speech.error("Phone link listener failed: \(error.localizedDescription)")
+            isListening = false
+            scheduleRestart()
+        default:
+            break
+        }
     }
 
     func stop() {
         restartTask?.cancel()
+        rebuilding = false
         listener?.cancel()
         listener = nil
         isListening = false
@@ -100,26 +115,13 @@ final class PhoneServer {
     /// with "address already in use".
     func rebuildListener() {
         restartTask?.cancel()
-        let old = listener
-        listener = nil
+        // Keep ownership until cancellation finishes. Further key changes are folded into
+        // the same restart because start() reads the latest credentials.
+        guard !rebuilding else { return }
+        guard let listener else { return start() }
+        rebuilding = true
         isListening = false
-        guard let old else { return start() }
-        old.stateUpdateHandler = nil
-        let cancelled = AsyncStream<Void> { continuation in
-            old.stateUpdateHandler = { state in
-                if case .cancelled = state {
-                    continuation.yield(); continuation.finish()
-                }
-            }
-        }
-        old.cancel()
-        restartTask = Task { [weak self] in
-            for await _ in cancelled {
-                break
-            }
-            guard !Task.isCancelled else { return }
-            self?.start()
-        }
+        listener.cancel()
     }
 
     private func scheduleRestart() {
@@ -127,7 +129,7 @@ final class PhoneServer {
         restartTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(1))
             guard !Task.isCancelled else { return }
-            self?.start()
+            self?.rebuildListener()
         }
     }
 
