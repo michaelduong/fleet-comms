@@ -19,6 +19,7 @@ The Mac handles speech and replies; the phone pairs with it and can play replies
 - For pairing changes, check one-time code expiry, address fallback, per-phone revocation and listener replacement. Documentation must tell readers to install the phone app before displaying its short-lived code.
 - For speech and Live Activity changes, follow the entire reply through idle, an interruption, a dry audio queue and the last sentence. Check background restrictions and distinguish ActivityKit state proof from visual proof.
 - For user-facing instructions or release notes, compare `README.md`, `docs/guide.md`, `CHANGELOG.md` and the actual controls. Release notes also appear outside the repository, where relative links may not work.
+- A new developer switch goes in the Developer switches table in CONTRIBUTING.md, and a new docs image goes in docs/images/README.md.
 - Keep test data, screenshots and logs free of real pairing codes, keys, transcript content and personal identifiers. Test fixtures should be isolated from normal settings and real services.
 - Check the source project specifications when changing generated Xcode projects, and verify the generated projects match. For a bug fix, check the regression test exercises the real failure rather than a constant or a substitute condition.
 
