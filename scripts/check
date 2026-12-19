@@ -1,0 +1,21 @@
+#!/bin/bash
+set -euo pipefail
+
+if [[ ! -f NotchVoice.xcodeproj/project.pbxproj ]]; then
+    echo 'Run scripts/check from the repository root.' >&2
+    exit 1
+fi
+
+# Opt-in proofs can use hardware, the network or a person's data. This gate runs
+# only the ordinary suite, in a separate settings domain and temporary home.
+for name in ${!TEST_RUNNER_@}; do
+    unset "$name"
+done
+check_home=$(mktemp -d "${TMPDIR:-/tmp}/fleet-comms-check.XXXXXX")
+trap 'rm -rf "$check_home"' EXIT
+export HOME="$check_home" CFFIXED_USER_HOME="$check_home"
+export TEST_RUNNER_CFFIXED_USER_HOME="$check_home"
+
+xcodebuild -project NotchVoice.xcodeproj -scheme NotchVoice \
+    -destination 'platform=macOS,arch=arm64' -derivedDataPath build \
+    FLEET_COMMS_BUNDLE_ID=com.fleetcomms.proof.check CODE_SIGNING_ALLOWED=NO test 2>&1 | xcsift

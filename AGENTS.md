@@ -1,5 +1,7 @@
 # Repository Guidelines
 
+Reviewers must read [REVIEW.md](REVIEW.md) before reviewing.
+
 Fleet Comms is a voice front end for Firstmate: a macOS notch app in `NotchVoice.xcodeproj` (scheme
 `NotchVoice`, module `NotchVoice`, product `Fleet Comms.app`) and an iPhone handset in
 `FleetCommsPhone.xcodeproj` (scheme `FleetCommsPhone`). Build, test, style, signing and release steps are in
