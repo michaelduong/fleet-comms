@@ -23,6 +23,8 @@ final class SettingsWindowController {
         if let section {
             navigation.section = section
         }
+        // Login items can change outside the app, and the window outlives being closed.
+        dependencies.launchAtLogin.refresh()
         let window = window ?? makeWindow()
         self.window = window
         NSApp.activate()
