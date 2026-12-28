@@ -9,10 +9,10 @@ merged pull requests; no releases were published for them.
 ## [0.11.1] - 2026-12-28
 
 ### Changed
-- The README and user guide show how to set up the iPhone companion, with pairing and connected screenshots.
+- The README shows the iPhone companion with pairing and connected screenshots, and the user guide has expanded setup steps.
 
 ### Fixed
-- Launch at login now shows on when a login item left by an earlier version still opens the app, and turning it off removes that item.
+- Launch at login now shows on when a login item left by an earlier version still opens the app, and turning it off removes that item. The switch also rechecks when Settings opens and when the app becomes active again.
 - The Mac's iPhone link waits for its old listener to close before restarting after a pairing change, so the restart no longer fails because the port is still in use.
 - Apps built from source with the default ad-hoc signing now launch instead of stopping at startup.
 - Fresh source builds no longer fail when the speech runtime download is unavailable; the runtime now ships in the repository.
