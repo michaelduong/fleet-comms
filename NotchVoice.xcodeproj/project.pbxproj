@@ -71,6 +71,7 @@
 		4F4734582C0689D108AB5B9F /* MicrophonePermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A6ADE918C3E5298E9ADAAAB /* MicrophonePermission.swift */; };
 		4F5E6677670FBDD83C5B8ADF /* AboutSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43DDDB4F9C05F00141099F6B /* AboutSettingsView.swift */; };
 		503B9B30E7B93015D3C4BE8D /* PillLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A343ACA8B0EB7EAEA26857CF /* PillLayout.swift */; };
+		52D179AE845E60F4427A0093 /* LoginItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 958C0FE8A1A17535C35F153C /* LoginItems.swift */; };
 		53738049EC150D9EFBD325BD /* FleetRefreshTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 623E437BC488EAD0037EE715 /* FleetRefreshTests.swift */; };
 		5386729245BD143BB6CFAC27 /* WhisperFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6938C3E5AB9F6A5C612E826B /* WhisperFeatures.swift */; };
 		5404AA9A3D99AF82DF2BAFAF /* VoiceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 984B47C011ECA47008B45586 /* VoiceSettingsView.swift */; };
@@ -189,6 +190,7 @@
 		EEEA68CAAEED509CFE075EA0 /* SpeechPlaybackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7177C2FE0CFCF583DD433B /* SpeechPlaybackTests.swift */; };
 		EF42D27BE3400D78B08235EE /* AskQuestionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9CD6273966BCE163F5F6A77 /* AskQuestionStore.swift */; };
 		EF82E4CD29DC65099FA7D11A /* WavFileFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5736585FEE14D92CB9EEA6 /* WavFileFeed.swift */; };
+		F0056A51B71D377A2EEA12D8 /* LaunchAtLoginTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46B9E3714E04F3ECFB446DBA /* LaunchAtLoginTests.swift */; };
 		F135A98033ECA4639E955588 /* OnboardingFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47F79080C032795BD585946B /* OnboardingFlowTests.swift */; };
 		F23528EC4D314F780993FDC1 /* TranscriptProofTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55970DE88F8A4431A872CF48 /* TranscriptProofTests.swift */; };
 		F344130635EF231F163F37CD /* CardTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCCEA74EBC3EF7B2C089210D /* CardTheme.swift */; };
@@ -260,6 +262,7 @@
 		455753AC895AA42B0F47501E /* RadioSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioSettings.swift; sourceTree = "<group>"; };
 		463ECA0DC1E6C3700DD3625A /* HotkeyCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyCenter.swift; sourceTree = "<group>"; };
 		4688D207BB368018CD92754F /* AboutCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutCapture.swift; sourceTree = "<group>"; };
+		46B9E3714E04F3ECFB446DBA /* LaunchAtLoginTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginTests.swift; sourceTree = "<group>"; };
 		47F79080C032795BD585946B /* OnboardingFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowTests.swift; sourceTree = "<group>"; };
 		4A42A21F2E337174248DA52F /* MicrophoneFeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicrophoneFeed.swift; sourceTree = "<group>"; };
 		4A6ADE918C3E5298E9ADAAAB /* MicrophonePermission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicrophonePermission.swift; sourceTree = "<group>"; };
@@ -322,6 +325,7 @@
 		9469EB91C0A90F42B6232C15 /* OutreachVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutreachVoice.swift; sourceTree = "<group>"; };
 		94EED76EEB86E3DC68E7FF9B /* CallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallView.swift; sourceTree = "<group>"; };
 		9566DDA7D8C3A75B4D3F94B1 /* LocalModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalModelTests.swift; sourceTree = "<group>"; };
+		958C0FE8A1A17535C35F153C /* LoginItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItems.swift; sourceTree = "<group>"; };
 		96B8269E3FEA23639F1D155F /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		984B47C011ECA47008B45586 /* VoiceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceSettingsView.swift; sourceTree = "<group>"; };
 		988DE6E77D0DAD92BDA2F725 /* PhoneRadioRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneRadioRenderer.swift; sourceTree = "<group>"; };
@@ -496,6 +500,7 @@
 				E6574D88F537CACD9770F52E /* FleetSummaryTests.swift */,
 				B243C2F1727C907D4DF3F713 /* FollowUpProofTests.swift */,
 				DA17BF5BAF437607ACE93F7E /* InboxRecordsTests.swift */,
+				46B9E3714E04F3ECFB446DBA /* LaunchAtLoginTests.swift */,
 				CE62C663BAE1BE612C17F122 /* LiveCardTests.swift */,
 				9566DDA7D8C3A75B4D3F94B1 /* LocalModelTests.swift */,
 				582E7C1E1F32B6FC30453E24 /* MenuPlacementTests.swift */,
@@ -548,6 +553,7 @@
 				51D9A0517B1D620089AFA24D /* FleetRefreshRate.swift */,
 				B83194DDB641C20883C10955 /* GeneralSettingsView.swift */,
 				8B213E6F2F704B7662954545 /* LaunchAtLogin.swift */,
+				958C0FE8A1A17535C35F153C /* LoginItems.swift */,
 				558FD40D2D25B67E0ADF71BC /* MenuPlacement.swift */,
 				EA08340AE5EDEE8598DD28D7 /* ModelsSettingsView.swift */,
 				278B3A7D5C76B88803E2FCB1 /* OutreachSettingsView.swift */,
@@ -970,6 +976,7 @@
 				DDA9053469EA58B46461D1C7 /* LiveCard.swift in Sources */,
 				A06842632EBC0D9F4780CCC5 /* LocalModel.swift in Sources */,
 				DAC788122FA18EF27C6142DC /* Log.swift in Sources */,
+				52D179AE845E60F4427A0093 /* LoginItems.swift in Sources */,
 				259F7C1B4498C08F22376F2A /* LookupFiles.swift in Sources */,
 				97FD005FEB47E584DE8A113D /* MenuPlacement.swift in Sources */,
 				B6CCFF98BEDA74A60A35E3D0 /* MessengerCommand.swift in Sources */,
@@ -1073,6 +1080,7 @@
 				8F79CEDD55DF99142A3EE8D9 /* FleetSummaryTests.swift in Sources */,
 				05547E486B03516FF525042B /* FollowUpProofTests.swift in Sources */,
 				DCBA65E5218B2A7BE319CA6A /* InboxRecordsTests.swift in Sources */,
+				F0056A51B71D377A2EEA12D8 /* LaunchAtLoginTests.swift in Sources */,
 				846C5B326BD71FCD73BE6ED0 /* LiveCardTests.swift in Sources */,
 				B63984DA9407DAFE0002A871 /* LocalModelTests.swift in Sources */,
 				D86CECB4F07EF1A28FF59CD6 /* MenuPlacementTests.swift in Sources */,
