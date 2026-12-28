@@ -66,6 +66,10 @@ struct GeneralSettingsView: View {
                     get: { launchAtLogin.isEnabled }, set: { launchAtLogin.set($0) }
                 ))
                 .accessibilityIdentifier("settings.general.launchAtLogin")
+                // Back from System Settings, where login items can be added or removed.
+                .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+                    launchAtLogin.refresh()
+                }
             }
         }
         .formStyle(.grouped)

@@ -42,7 +42,11 @@ struct SystemLoginItems: LoginItems {
         let session = kLSSharedFileListSessionLoginItems.takeUnretainedValue()
         guard let list = LSSharedFileListCreate(nil, session, nil)?.takeRetainedValue(),
               let items = LSSharedFileListCopySnapshot(list, nil)?.takeRetainedValue() as? [LSSharedFileListItem]
-        else { return [] }
+        else {
+            // The switch then falls back to what SMAppService reports for this bundle id.
+            Log.app.error("The login item list could not be read")
+            return []
+        }
         let quietly = LSSharedFileListResolutionFlags(
             kLSSharedFileListNoUserInteraction | kLSSharedFileListDoNotMountVolumes
         )

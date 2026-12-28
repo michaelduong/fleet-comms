@@ -3,7 +3,7 @@
 //
 //  Created by Michael Duong on 12/28/26.
 
-import Foundation
+import AppKit
 @testable import NotchVoice
 import Testing
 
@@ -25,7 +25,7 @@ struct LaunchAtLoginTests {
         #expect(items.urls == [nil, otherCopy])
     }
 
-    @Test func openingSettingsShowsAnItemAddedSinceLaunch() throws {
+    @Test func settingsFollowItemsChangedOutsideTheApp() async throws {
         let name = "NotchVoice.launchAtLogin.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: name))
         defer { defaults.removePersistentDomain(forName: name) }
@@ -42,6 +42,12 @@ struct LaunchAtLoginTests {
         controller.show(.general)
         defer { controller.window?.close() }
         #expect(launchAtLogin.isEnabled)
+
+        // The window stays open while the item is removed in System Settings, then the app is active again.
+        try await Task.sleep(for: .milliseconds(100))
+        items.urls = []
+        NotificationCenter.default.post(name: NSApplication.didBecomeActiveNotification, object: NSApp)
+        #expect(!launchAtLogin.isEnabled)
     }
 }
 
