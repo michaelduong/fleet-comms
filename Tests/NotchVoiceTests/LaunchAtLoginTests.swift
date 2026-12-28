@@ -43,7 +43,9 @@ struct LaunchAtLoginTests {
         defer { controller.window?.close() }
         #expect(launchAtLogin.isEnabled)
 
-        // The window stays open while the item is removed in System Settings, then the app is active again.
+        // The window stays open on another section while the item is removed in System Settings, then the app is active
+        // again.
+        controller.navigation.section = .about
         try await Task.sleep(for: .milliseconds(100))
         items.urls = []
         NotificationCenter.default.post(name: NSApplication.didBecomeActiveNotification, object: NSApp)

@@ -22,6 +22,10 @@ struct SettingsRootView: View {
         }
         .frame(minWidth: 720, minHeight: 500)
         .accessibilityIdentifier("settings.root")
+        // Back from System Settings, where login items can be added or removed.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            dependencies.launchAtLogin.refresh()
+        }
     }
 
     private var rail: some View {
